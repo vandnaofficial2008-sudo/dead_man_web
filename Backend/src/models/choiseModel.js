@@ -20,5 +20,14 @@ const formModel = new mongoose.Schema({
         type: String,
         enum : ["Telegram Message", "Send Email", "Discord Message"],
         required : [true, "Penalty type is required..."]
+    },
+    status : {
+        type : String,
+        enum: ["pending", "sent", "failed"], 
+        default: "pending"
     }
 })
+
+const formSchema = mongoose.model("formData", formModel)
+
+module.exports = formSchema

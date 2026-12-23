@@ -21,7 +21,12 @@ async function login(req, res){
         })
     }
     const loginToken = jwt.sign({email: email}, process.env.JWT_KEY, {expiresIn: '7d'})
-    res.cookie("token", loginToken)
+    res.cookie("token", loginToken,{
+        httpOnly : true,
+        secure : false,
+        sameSite : 'lax',
+        maxAge : 7*24*60*60*1000
+    })
     res.status(201).json({
         message : "User logged-in successfully...",
         name : name,
