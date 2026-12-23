@@ -1,0 +1,32 @@
+const userModel = require('../models/userModel.js')
+const sendVerificationEmail = require('../services/verify_email.js')
+const jwt = require('jsonwebtoken')
+
+async function login(req, res){
+    const{name, email} = req.body
+    const user = await userModel.findOne({email})
+    if(!user)
+    {
+        const user = await userModel.create({
+            name,
+            email
+        })
+        return user
+    }
+    if(!user.isVerified){
+        const verifyToken = jwt.sign({email: email, purpose: 'Email verification'}, process.env.JWT_KEY, {expiresIn : '15m'})
+        await sendVerificationEmail(name, email, verifyToken)
+        return res.status(400).json({
+            message : "Email not verified!"
+        })
+    }
+    const loginToken = jwt.sign({email: email}, process.env.JWT_KEY, {expiresIn: '7d'})
+    res.cookie("token", loginToken)
+    res.status(201).json({
+        message : "User logged-in successfully...",
+        name : name,
+        email : email
+    })
+}
+
+module.exports = login
