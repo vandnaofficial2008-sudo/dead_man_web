@@ -1,4 +1,4 @@
-const discordModel = require('../models/discord.model.js')
+const discordModel = require("../models/discord.model.js");
 
 async function discordConnect(req,res)
 {

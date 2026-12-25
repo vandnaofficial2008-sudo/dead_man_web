@@ -1,6 +1,11 @@
 const mongoose = require('mongoose')
 
 const formModel = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
     task : {
         type : String,
         required : [true, "Task is required..."],
@@ -8,8 +13,7 @@ const formModel = new mongoose.Schema({
     },
     send_on_date : {
         type :Date,
-        required : [true, "Date is required"],
-        lowercase : true
+        required : [true, "Date is required"]
     },
     send_at_time : {
         type: String,
@@ -23,7 +27,7 @@ const formModel = new mongoose.Schema({
     },
     status : {
         type : String,
-        enum: ["pending", "sent", "failed"], 
+        enum: ["pending", "sent", "failed", "completed"], 
         default: "pending"
     }
 })
