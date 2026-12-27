@@ -25,7 +25,7 @@ const LoginPage = ({setUser, user}) => {
         setIsError(false);
 
         try {
-            const resp = await axios.post('http://localhost:3000/api/auth/login',formData,{ withCredentials: true });
+            const resp = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`,formData,{ withCredentials: true });
             setUser(resp.data.data);
             setRespMsg(resp.data.message);
             setIsError(false);

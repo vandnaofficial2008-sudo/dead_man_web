@@ -12,7 +12,7 @@ const App = () => {
       async function check(){
         setLoading(true)
         try{
-          const resp = await axios.get(`http://localhost:3000/api/get/user`, {withCredentials : true})
+          const resp = await axios.get(`${import.meta.env.VITE_API_URL}/api/get/user`, {withCredentials : true})
           setUser(resp.data.data)
         }
         catch(err)

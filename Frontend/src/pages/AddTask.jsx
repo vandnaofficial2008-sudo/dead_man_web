@@ -44,13 +44,13 @@ const AddTask = ({setUser, user}) => {
 
     function handleDiscordRedirect() {
         sessionStorage.setItem("pendingTaskForm", JSON.stringify(formData))
-        window.location.href = 'http://localhost:3000/api/discord/connect'
+        window.location.href = `${import.meta.env.VITE_API_URL}/api/discord/connect`
     }
 
     async function handleTelegramSync() {
         try {
             const resp = await axios.post(
-                'http://localhost:3000/api/telegram/sync',
+                `${import.meta.env.VITE_API_URL}/api/telegram/sync`,
                 {},
                 { withCredentials: true }
             )
@@ -75,7 +75,7 @@ const AddTask = ({setUser, user}) => {
 
         try {
             const resp = await axios.post(
-                'http://localhost:3000/api/task/createTask',formData,{ withCredentials: true });
+                `${import.meta.env.VITE_API_URL}/api/task/createTask`,formData,{ withCredentials: true });
             setIsError(false);
             setRespMsg(resp.data.message);
             setFormData({

@@ -10,7 +10,7 @@ const MainPage = ({ setUser, user }) => {
   async function onComplete(taskId, proofData) {
     try {
       const resp = await axios.patch(
-        `http://localhost:3000/api/tasks/update/${taskId}`,proofData,{ withCredentials: true })
+        `${import.meta.env.VITE_API_URL}/api/tasks/update/${taskId}`,proofData,{ withCredentials: true })
         console.log(resp.data.message)
 
       setTaskList((prev) =>
@@ -26,7 +26,7 @@ const MainPage = ({ setUser, user }) => {
 
   async function handleLogout() {
     try {
-      await axios.post('http://localhost:3000/api/auth/logout', {}, { withCredentials: true })
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/logout`, {}, { withCredentials: true })
     } 
     catch (err) {
       console.log(err)
@@ -42,7 +42,7 @@ const MainPage = ({ setUser, user }) => {
   useEffect(() => {
     async function getTasks() {
       try {
-        const res = await axios.get('http://localhost:3000/api/tasks/fetch', {withCredentials: true})
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/tasks/fetch`, {withCredentials: true})
         setTaskList(res.data.tasks || [])
       } 
       catch (err) {
