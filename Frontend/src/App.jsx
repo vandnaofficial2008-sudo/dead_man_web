@@ -1,15 +1,48 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import {BrowserRouter as Router, Route, Routes} from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
+import AddTask from './pages/addTask'
+import MainPage from './pages/mainPage'
+import axios from 'axios'
 
 const App = () => {
-  return (
-    <Router>
-      <Routes>
-        <Route path='/' element={<LoginPage/>}/>
-      </Routes>
-    </Router>
-  )
+    const[user, setUser] = useState(null)
+    const[loading , setLoading] = useState(false)
+    useEffect(()=>{
+      async function check(){
+        setLoading(true)
+        try{
+          const resp = await axios.get(`http://localhost:3000/api/get/user`, {withCredentials : true})
+          setUser(resp.data.data)
+        }
+        catch(err)
+        {
+          if(err.response)
+          {
+            console.log(err.response)
+          }
+          else
+          {
+            console.log("Error connecting to server...")
+          }
+        }
+        finally
+        {
+          setLoading(false)
+        }
+      }
+      check()
+    }, [])
+    return (
+      <Router>
+        <Routes>
+          <Route path='/' element={ loading ? "Loding page" : user ? <MainPage setUser={setUser} user={user}/> : <LoginPage setUser={setUser} user={user}/>}/>
+          <Route path='/login' element={<LoginPage setUser={setUser}/>}/>
+          <Route path='/task/create' element={ loading ? "Loding page" : user ? <AddTask setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/>
+          {/* <Route path='/main/path' element={ loading ? "Loding page" : user ? <MainPage setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/> */}
+        </Routes>
+      </Router>
+    )
 }
 
 export default App

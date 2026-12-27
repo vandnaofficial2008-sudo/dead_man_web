@@ -1,6 +1,7 @@
 require('dotenv').config()
 const { Client } = require("@upstash/qstash")
 const choiseModel = require('../models/choiseModel.js')
+const sendMailModel = require('../models/sendMailModel.js')
 
 const qstashClient = new Client({
     token: process.env.QSTASH_TOKEN
@@ -13,15 +14,24 @@ function buildTriggerDateIST(send_on_date, send_at_time) {
 
 async function choiceUser(req, res){
     try{
-        const { userId, task, send_on_date, send_at_time, penalty_type } = req.body;
+        const userId = req.user._id
+        const { task, send_on_date, send_at_time, penalty_type, receiver_mail, content } = req.body;
 
         const triggerDate = buildTriggerDateIST(send_on_date, send_at_time)
 
         if(isNaN(triggerDate.getTime()) || triggerDate <= new Date())
         {
             return res.status(400).json({
-                message : "Error in date..."
+                message : "❌ Past in date or Time..."
             })
+        }
+
+        if (penalty_type === "Send Email") {
+            await sendMailModel.findOneAndUpdate(
+                { senderId: userId },
+                { senderId: userId, receiver_mail, content },
+                { upsert: true, new: true }
+            );
         }
 
         const task_data = await choiseModel.create({
@@ -50,7 +60,7 @@ async function choiceUser(req, res){
     {
         console.log(err)
         return res.status(500).json({
-            message : "❌ Some error..."
+            message : "Error! Please try agin......"
         })
     }
 }

@@ -29,7 +29,17 @@ const formModel = new mongoose.Schema({
         type : String,
         enum: ["pending", "sent", "failed", "completed"], 
         default: "pending"
+    },
+    proofText : {
+        type : String,
+        default : ""
+    },
+    proofLink : {
+        type : String,
+        default : "",
+        match : [/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/i, "Enter a valid url..."]
     }
+
 })
 
 const formSchema = mongoose.model("formData", formModel)

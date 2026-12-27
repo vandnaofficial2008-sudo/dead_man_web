@@ -43,10 +43,10 @@ async function discordCallback(req, res)
             guildId: data.webhook.guild_id,
         });
 
-        res.status(201).json({
-            message: "Discord channel connected!",
-            discord: savedDiscord,
-        });
+        const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+        return res.redirect(
+            `${frontendUrl}/task/create?discordConnected=true&channel=${encodeURIComponent(savedDiscord.channelName)}`
+        );
     }
     catch(err)
     {

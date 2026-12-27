@@ -12,13 +12,13 @@ const tele_route = require('./routes/tele.route.js')
 const trigger_route = require('./routes/trigger.route.js')
 const fetchTasks = require('./routes/getTasks.route.js')
 const taskUpdate = require('./routes/taskDone.route.js')
+const getUser = require('./routes/getUser.route.js')
 
 const app = express()
 
 app.use(cors({
     origin : [
-        // "https://carrer-track.vercel.app",
-        "http://localhost:5173"
+        process.env.FRONTEND_URL
     ],
     credentials : true
 }))
@@ -36,5 +36,6 @@ app.use('/api/discord', discord_route)
 app.use('/api/telegram', tele_route)
 app.use('/api/tasks', fetchTasks)
 app.use('/api/tasks', taskUpdate)
+app.use('/api/get', getUser)
 
 module.exports = app

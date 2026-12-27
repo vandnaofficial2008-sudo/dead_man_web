@@ -8,6 +8,9 @@ const sendTriggerEmail = require('../services/send_email.js')
 
 async function sendDiscordPenalty(userId, taskText) {
     const discordRecord = await discordModel.findOne({ userId }).sort({createdAt : -1});
+
+    const user = await userModel.findById(userId)
+
     if (!discordRecord || !discordRecord.webhookUrl) {
         throw new Error("No Discord webhook connected for this user");
     }
@@ -16,7 +19,7 @@ async function sendDiscordPenalty(userId, taskText) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            content: `⏰ **Time's up!** They failed to complete this task on time:\n> **${taskText}**`
+            content: `⏰ **Time's up!** ${user?.name || "They"} failed to complete this task on time:\n> **${taskText}**`
         })
     });
 
@@ -27,6 +30,9 @@ async function sendDiscordPenalty(userId, taskText) {
 
 async function sendTelegramPenalty(userId, taskText) {
     const teleRecord = await telegramModel.findOne({ userId }).sort({ createdAt: -1 });
+
+    const user = await userModel.findById(userId)
+
     if (!teleRecord || !teleRecord.chatId) {
         throw new Error("No Telegram chat connected for this user");
     }
@@ -38,7 +44,7 @@ async function sendTelegramPenalty(userId, taskText) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             chat_id: teleRecord.chatId,
-            text: `⏱️ Time's up! They failed to complete this task on time:\n\n📌 ${taskText}`
+            text: `⏱️ Time's up! ${user?.name || "They"} failed to complete this task on time:\n\n📌 ${taskText}`
         })
     });
 
@@ -50,14 +56,57 @@ async function sendTelegramPenalty(userId, taskText) {
 
 async function sendEmailPenalty(userId, taskText) {
     const sender = await userModel.findById(userId);
+
+    const user = await userModel.findById(userId)
+
     const mailConfig = await sendMailModel.findOne({ senderId : userId }).sort({ createdAt: -1 });
 
     if (!sender || !mailConfig || !mailConfig.receiver_mail) {
         throw new Error("Email penalty details not found for this user");
     }
 
-    const emailBody = mailConfig.content || `⏰ Time's up! They failed to complete this task on time: ${taskText}`;
+    const emailBody = mailConfig.content || `⏰ Time's up! ${user?.name || "They"} failed to complete this task on time: ${taskText}`;
     await sendTriggerEmail(sender.name, sender.email, mailConfig.receiver_mail, emailBody);
 }
 
-module.exports = { sendDiscordPenalty, sendTelegramPenalty, sendEmailPenalty };
+async function sendCompletionProof(task, proofText, proofLink) {
+    const userId = task.userId
+    const sender = await userModel.findById(userId)
+    const proofMsg = `✅ Task Marked Completed!\n\n📌 Task: ${task.task}\n📝 What they did: ${proofText}${proofLink ? `\n🔗 Proof: ${proofLink}` : ""}`;
+
+    if (task.penalty_type === "Discord Message") {
+        const discordRecord = await discordModel.findOne({ userId: task.userId }).sort({ _id: -1 });
+        if (discordRecord?.webhookUrl) {
+            await fetch(discordRecord.webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ content: proofMsg })
+            });
+        }
+    } 
+    else if (task.penalty_type === "Telegram Message") {
+        const teleRecord = await teleModel.findOne({ userId: task.userId }).sort({ _id: -1 });
+        
+        if (teleRecord?.chatId) {
+            const url = "https://telegram.org"+ process.env.TELE_API + "/sendMessage";
+            await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ chat_id: teleRecord.chatId, text: proofMsg })
+            });
+        }
+    } else if (task.penalty_type === "Send Email") {
+        const mailConfig = await sendMailModel.findOne({ senderId : userId }).sort({ createdAt: -1 });
+        if (mailConfig?.receiver_mail) {
+            await sendTriggerEmail(
+                sender.name,
+                sender.email,
+                mailConfig.receiver_mail,
+                proofMsg
+            );
+        }
+    }
+}
+
+
+module.exports = { sendDiscordPenalty, sendTelegramPenalty, sendEmailPenalty, sendCompletionProof };

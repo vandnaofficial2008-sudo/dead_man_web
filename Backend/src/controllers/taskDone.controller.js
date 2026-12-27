@@ -1,9 +1,18 @@
 const taskModel = require('../models/choiseModel');
+const { sendCompletionProof } = require('../utils/send_trigger');
 
 async function updateDone(req, res) {
     try {
+        const { proofText, proofLink } = req.body;
+
+        if (!proofText || proofText.trim().length < 10) {
+            return res.status(400).json({
+                message: "Please write at least 10 characters explaining what you did!"
+            });
+        }
+
         const taskId = req.params._id;
-        const userId = req.user._id;
+        const userId = req.user.id;
 
         const updatedTask = await taskModel.findOneAndUpdate(
             {
@@ -12,7 +21,9 @@ async function updateDone(req, res) {
                 status: "pending"
             },
             {
-                $set: { status: "completed" }
+                $set: { status: "completed", 
+                proofText: proofText.trim(),
+                proofLink: proofLink?.trim() || "" }
             },
             { new: true }
         );
@@ -23,11 +34,16 @@ async function updateDone(req, res) {
             });
         }
 
+        await sendCompletionProof(updatedTask, proofText.trim(), proofLink?.trim());
+
         return res.status(200).json({
-            message: "Task marked as completed! Penalty cancelled.",
+            message: "Proof sent to your channel & task completed!",
             task: updatedTask
         });
-    } catch (error) {
+
+    } 
+    catch (error) {
+        console.log(error)
         return res.status(500).json({
             message: "Failed to update task",
             error: error.message

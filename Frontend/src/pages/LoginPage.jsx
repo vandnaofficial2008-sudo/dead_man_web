@@ -1,67 +1,9 @@
-// import React from 'react'
-// import { useState } from 'react'
-// import axios from 'axios'
-
-// const LoginPage = () => {
-//     const[formData, setFormData] = useState({
-//         name : "",
-//         email : ""
-//     })
-
-//     function handleChange(e)
-//     {
-//         setRespMsg("")
-//         const{name, value} = e.target
-//         setFormData((prev)=>({...prev, [name] : value}))
-//     }
-
-//     const[respMsg, setRespMsg] = useState("")
-//     const[isLoading, setIsLoading] = useState(false)
-
-//     async function handleSubmit(e)
-//     {
-//         e.preventDefault()
-//         setIsLoading(true)
-//         try{
-//             const resp = await axios.post('http://localhost:3000/api/auth/login', formData, {withCredentials : true})
-//             setRespMsg(resp.data.message)
-//         }
-//         catch(err)
-//         {
-//             if(err.response)
-//             {
-//                 console.log(err.response)
-//                 setRespMsg(err.response)
-//             }
-//             else
-//             {
-//                 console.log(err)
-//                 setRespMsg("Server error...")
-//             }
-//         }
-//         finally
-//         {
-//             setIsLoading(false)
-//         }
-//     }
-//   return (
-//     <div>
-//       <form onSubmit={handleSubmit}>
-//         <input name='name' value={formData.name} type='text' onChange={handleChange} placeholder='Your Name'/>
-//         <input name='email' value={formData.email} type='text' onChange={handleChange} placeholder = 'Enter your email'/>
-//         <button type='submit' disabled={isLoading}>{isLoading ? "Logging In" : "Login"}</button>
-//         <p>{respMsg}</p>
-//       </form>
-//     </div>
-//   )
-// }
-
-// export default LoginPage
-
 import React, { useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
-const LoginPage = () => {
+const LoginPage = ({setUser, user}) => {
+    const navigate = useNavigate()
     const [formData, setFormData] = useState({
         name: "",
         email: ""
@@ -83,11 +25,8 @@ const LoginPage = () => {
         setIsError(false);
 
         try {
-            const resp = await axios.post(
-                'http://localhost:3000/api/auth/login',
-                formData,
-                { withCredentials: true }
-            );
+            const resp = await axios.post('http://localhost:3000/api/auth/login',formData,{ withCredentials: true });
+            setUser(resp.data.data);
             setRespMsg(resp.data.message);
             setIsError(false);
         } catch (err) {
@@ -154,6 +93,7 @@ const LoginPage = () => {
                     {respMsg && (
                         <div className={`resp-banner ${isError ? "resp-error" : "resp-success"}`}>
                             {respMsg}
+                            {navigate('/main/path')}
                         </div>
                     )}
                 </form>
