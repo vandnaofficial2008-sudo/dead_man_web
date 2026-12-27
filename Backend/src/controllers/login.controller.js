@@ -11,13 +11,12 @@ async function login(req, res){
             name,
             email
         })
-        return user
     }
     if(!user.isVerified){
         const verifyToken = jwt.sign({email: email, purpose: 'Email verification'}, process.env.JWT_KEY, {expiresIn : '15m'})
         await sendVerificationEmail(name, email, verifyToken)
         return res.status(400).json({
-            message : "Email not verified!"
+            message : "Verification email sent! Please check your inbox."
         })
     }
     const loginToken = jwt.sign({email: email}, process.env.JWT_KEY, {expiresIn: '7d'})
