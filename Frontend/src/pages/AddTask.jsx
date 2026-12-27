@@ -49,7 +49,7 @@ const AddTask = ({setUser, user}) => {
 
     async function handleTelegramSync() {
         try {
-            const resp = await axios.post(
+            const resp = await axios.get(
                 `${import.meta.env.VITE_API_URL}/api/telegram/sync`,
                 {},
                 { withCredentials: true }
