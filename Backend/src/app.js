@@ -14,7 +14,6 @@ const trigger_route = require('./routes/trigger.route.js')
 const fetchTasks = require('./routes/getTasks.route.js')
 const taskUpdate = require('./routes/taskDone.route.js')
 const getUser = require('./routes/getUser.route.js')
-const connectDb = require('./db/db.js')
 
 const app = express()
 
