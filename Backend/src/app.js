@@ -18,7 +18,7 @@ const app = express()
 
 app.use(cors({
     origin: [
-        "https://vercel.app",
+        "https://habit-weird-front.vercel.app",
         "http://localhost:5173"
     ],
     credentials : true
