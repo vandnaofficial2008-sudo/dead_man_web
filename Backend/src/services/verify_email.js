@@ -10,7 +10,7 @@ const transporter = nodemailer.createTransport({
 });
 
 async function sendVerificationEmail(name, userEmail, token) {
-  const verifyLink = `${process.env.SERVER_URL}/api/auth/verify-email?token=${token}`;
+  const verifyLink = `${process.env.BASE_URL}/api/auth/verify-email?token=${token}`;
 
   await transporter.sendMail({
     from: `"Habit_Weird" <${process.env.SERVER_EMAIL}>`,
