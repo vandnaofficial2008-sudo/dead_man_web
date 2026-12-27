@@ -39,7 +39,7 @@ const App = () => {
           <Route path='/' element={ loading ? "Loding page" : user ? <MainPage setUser={setUser} user={user}/> : <LoginPage setUser={setUser} user={user}/>}/>
           <Route path='/login' element={<LoginPage setUser={setUser}/>}/>
           <Route path='/task/create' element={ loading ? "Loding page" : user ? <AddTask setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/>
-          {/* <Route path='/main/path' element={ loading ? "Loding page" : user ? <MainPage setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/> */}
+          <Route path='/main/path' element={ loading ? "Loding page" : user ? <MainPage setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/>
         </Routes>
       </Router>
     )
