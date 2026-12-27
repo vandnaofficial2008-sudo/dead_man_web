@@ -4,10 +4,10 @@ const jwt = require('jsonwebtoken')
 
 async function login(req, res){
     const{name, email} = req.body
-    const user = await userModel.findOne({email})
+    let user = await userModel.findOne({email})
     if(!user)
     {
-        const user = await userModel.create({
+        user = await userModel.create({
             name,
             email
         })

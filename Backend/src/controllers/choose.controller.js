@@ -42,13 +42,11 @@ async function choiceUser(req, res){
             penalty_type
         })
 
-        console.log("📤 Publishing to QStash URL:", `${process.env.BASE_URL}/api/triggers/fire`);
         const qstashRes = await qstashClient.publishJSON({
             url: `${process.env.BASE_URL}/api/triggers/fire`,
             body: { taskId: task_data._id },
             notBefore: Math.floor(triggerDate.getTime() / 1000)
         });
-        console.log("✅ QStash Message ID:", qstashRes.messageId);
 
         return res.status(201).json({
             message : "Task created successfully...",

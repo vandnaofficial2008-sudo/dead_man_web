@@ -11,7 +11,7 @@ const MainPage = ({ setUser, user }) => {
     try {
       const resp = await axios.patch(
         `${import.meta.env.VITE_API_URL}/api/tasks/update/${taskId}`,proofData,{ withCredentials: true })
-        console.log(resp.data.message)
+        // console.log(resp.data.message)
 
       setTaskList((prev) =>
         prev.map((item) =>
