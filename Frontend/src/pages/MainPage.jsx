@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import TaskCard from '../components/task.jsx'
+import TaskCard from '../components/Task.jsx'
 import axios from 'axios'
 
 const MainPage = ({ setUser, user }) => {
