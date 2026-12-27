@@ -29,6 +29,7 @@ const LoginPage = ({setUser, user}) => {
             setUser(resp.data.data);
             setRespMsg(resp.data.message);
             setIsError(false);
+            navigate('/main/path');
         } catch (err) {
             setIsError(true);
             if (err.response) {
@@ -93,7 +94,6 @@ const LoginPage = ({setUser, user}) => {
                     {respMsg && (
                         <div className={`resp-banner ${isError ? "resp-error" : "resp-success"}`}>
                             {respMsg}
-                            {navigate('/main/path')}
                         </div>
                     )}
                 </form>
