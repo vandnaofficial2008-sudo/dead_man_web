@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import {BrowserRouter as Router, Route, Routes} from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
-import AddTask from './pages/addTask'
-import MainPage from './pages/mainPage'
+import AddTask from './pages/AddTask'
+import MainPage from './pages/MainPage'
 import axios from 'axios'
 
 const App = () => {
