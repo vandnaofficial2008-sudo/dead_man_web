@@ -28,7 +28,7 @@ async function verify_email(req, res)
             message : "User not found..."
         })
     }
-    return res.redirect(`${process.env.FRONTEND_URL || 'https://habit-weird-front.vercel.app'}/verified`);
+    return res.redirect(`${process.env.FRONTEND_URL}/verified`);
     // res.status(200).json({
     //     message : "You can go back and login..."
     // })
