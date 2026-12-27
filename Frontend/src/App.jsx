@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import {BrowserRouter as Router, Route, Routes} from 'react-router-dom'
-import LoginPage from './pages/LoginPage'
+import LoginPage from './pages/LoginPage.jsx'
 import AddTask from './pages/AddTask.jsx'
-import MainPage from './pages/MainPage'
+import MainPage from './pages/MainPage.jsx'
+import VerifiedPage from './pages/GoBack.jsx'
 import axios from 'axios'
 
 const App = () => {
@@ -40,6 +41,7 @@ const App = () => {
           <Route path='/login' element={<LoginPage setUser={setUser}/>}/>
           <Route path='/task/create' element={ loading ? "Loding page" : user ? <AddTask setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/>
           <Route path='/main/path' element={ loading ? "Loding page" : user ? <MainPage setUser={setUser} user={user}/> : <LoginPage setUser={setUser}/>}/>
+          <Route path='/verified' element={<VerifiedPage />} />
         </Routes>
       </Router>
     )

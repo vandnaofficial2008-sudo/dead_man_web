@@ -1,3 +1,4 @@
+require('dotenv').config()
 const jwt = require('jsonwebtoken')
 const userModel = require('../models/userModel')
 
@@ -27,9 +28,10 @@ async function verify_email(req, res)
             message : "User not found..."
         })
     }
-    res.status(200).json({
-        message : "You can go back and login..."
-    })
+    return res.redirect(`${process.env.FRONTEND_URL || 'https://habit-weird-front.vercel.app'}/verified`);
+    // res.status(200).json({
+    //     message : "You can go back and login..."
+    // })
 }
 
 module.exports = verify_email
