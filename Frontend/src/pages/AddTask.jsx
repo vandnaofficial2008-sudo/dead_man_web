@@ -53,7 +53,8 @@ const AddTask = ({setUser, user}) => {
                 `${import.meta.env.VITE_API_URL}/api/telegram/sync`,
                 { withCredentials: true }
             )
-            setRespMsg(resp.data.message || "Telegram group synced!")
+            const chatTitle = resp.data?.telegram?.chatTitle || "Telegram group";
+            setRespMsg(`✓ Your group "${chatTitle}" is synced!`)
         } catch (err) {
             setRespMsg(err.response?.data?.message || "Send a message in your Telegram group first, then click Sync.")
         }
