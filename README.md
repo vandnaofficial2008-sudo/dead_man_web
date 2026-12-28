@@ -52,7 +52,7 @@ HabitWeird separates user authentication, task tracking, and third-party channel
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend:** React *(in progress)*
+- **Frontend:** React
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB & Mongoose
 - **Authentication:** Email Verification
@@ -63,14 +63,12 @@ HabitWeird separates user authentication, task tracking, and third-party channel
 
 ## 🚧 Project Status
 
-HabitWeird is currently **under active development**:
-
 - [x] User authentication & email verification flow
 - [x] Multi-channel integrations (Gmail, Telegram Bot sync, Discord OAuth2 webhooks)
 - [x] Modular penalty dispatchers (`Email`, `Telegram`, `Discord`)
-- [ ] Upstash QStash delayed trigger & signature verification wiring
-- [ ] React frontend dashboard & task timer UI
-- [ ] Task cancellation / early-completion QStash message revocation
+- [x] Upstash QStash delayed trigger & signature verification wiring
+- [x] React frontend dashboard & task timer UI
+- [x] Task cancellation / early-completion QStash message revocation
 
 ---
 
