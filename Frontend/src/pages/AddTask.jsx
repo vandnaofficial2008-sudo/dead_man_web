@@ -51,7 +51,6 @@ const AddTask = ({setUser, user}) => {
         try {
             const resp = await axios.get(
                 `${import.meta.env.VITE_API_URL}/api/telegram/sync`,
-                {},
                 { withCredentials: true }
             )
             setRespMsg(resp.data.message || "Telegram group synced!")
